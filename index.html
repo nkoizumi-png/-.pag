@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>電力業界 組織構造・相関図【2026年版】</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+        }
+        
+        .overview {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .overview h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .overview ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .overview li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .overview li:before {
+            content: "▶";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+        }
+        
+        .layer {
+            margin-bottom: 50px;
+            padding: 30px;
+            border-radius: 15px;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .layer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .layer-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid rgba(255,255,255,0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .layer-badge {
+            font-size: 0.5em;
+            padding: 5px 15px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px;
+        }
+        
+        /* 各層の配色 */
+        .layer1 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
+        .layer2 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
+        .layer3 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; }
+        .layer4 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; }
+        .layer5 { background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); color: white; }
+        .layer6 { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #2c3e50; }
+        .layer7 { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #2c3e50; }
+        
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .company-card {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .company-card:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.02);
+        }
+        
+        .company-name {
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .company-info {
+            font-size: 0.9em;
+            line-height: 1.8;
+        }
+        
+        .company-info div {
+            margin-bottom: 5px;
+        }
+        
+        .metric {
+            display: inline-block;
+            background: rgba(0,0,0,0.1);
+            padding: 3px 10px;
+            border-radius: 5px;
+            margin: 2px;
+            font-size: 0.85em;
+        }
+        
+        .relationship-matrix {
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .trend-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            color: #2c3e50;
+        }
+        
+        .trend-section h2 {
+            color: #c0392b;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .trend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .trend-card {
+            background: rgba(255,255,255,0.7);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #c0392b;
+        }
+        
+        .trend-card h3 {
+            color: #c0392b;
+            margin-bottom: 10px;
+        }
+        
+        .contract-section {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            color: #2c3e50;
+        }
+        
+        .contract-section h2 {
+            color: #5b21b6;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .process-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .process-step {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(255,255,255,0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .process-step:not(:last-child):after {
+            content: "→";
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: #5b21b6;
+        }
+        
+        .contract-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .contract-type {
+            background: rgba(255,255,255,0.8);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #5b21b6;
+        }
+        
+        .contract-type h4 {
+            color: #5b21b6;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .solutions-section {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            color: #2c3e50;
+        }
+        
+        .solutions-section h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .solution-card {
+            background: rgba(255,255,255,0.9);
+            padding: 25px;
+            border-radius: 10px;
+            border-top: 4px solid #1e3a8a;
+        }
+        
+        .solution-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .solution-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .solution-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 0.95em;
+        }
+        
+        .solution-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .legend {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .legend h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .legend-item {
+            display: inline-block;
+            margin: 5px 15px 5px 0;
+            font-size: 0.9em;
+        }
+        
+        .legend-color {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            .layer:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            .company-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-flow {
+                flex-direction: column;
+            }
+            .process-step:not(:last-child):after {
+                content: "↓";
+                right: auto;
+                top: auto;
+                bottom: -30px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚡ 日本の電力業界 完全組織図 2026年版</h1>
+        <p class="subtitle">発電・送配電・小売の全層構造と契約書業務フロー</p>
+        
+        <div class="overview">
+            <h2>📊 業界概要</h2>
+            <ul>
+                <li><strong>市場規模:</strong> 約20兆円（2025年度）</li>
+                <li><strong>電力会社:</strong> 大手10社体制（旧一般電気事業者）</li>
+                <li><strong>新電力:</strong> 792事業者（2025年11月時点）</li>
+                <li><strong>発送電分離:</strong> 2020年4月実施済み（法的分離）</li>
+                <li><strong>自由化率:</strong> 2016年4月 小売全面自由化完了</li>
+                <li><strong>原発再稼働:</strong> 5電力会社で再稼働済み（2024年時点）</li>
+            </ul>
+        </div>
+
+        <!-- 第1層: 規制・政策 -->
+        <div class="layer layer1">
+            <div class="layer-title">
+                <span>第1層：規制・政策主体</span>
+                <span class="layer-badge">監督・規制</span>
+            </div>
+            
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">経済産業省 資源エネルギー庁</div>
+                    <div class="company-info">
+                        <div><strong>役割:</strong> エネルギー政策の立案・実施</div>
+                        <div><strong>管轄:</strong> 電気事業法の運用、料金規制</div>
+                        <div><strong>業務:</strong> 電力システム改革の推進</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">電力・ガス取引監視等委員会</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2015年9月</div>
+                        <div><strong>役割:</strong> 電力市場の監視</div>
+                        <div><strong>業務:</strong> 不正取引の監視、紛争処理</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">電力広域的運営推進機関 (OCCTO)</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2015年4月</div>
+                        <div><strong>役割:</strong> 全国の電力需給調整</div>
+                        <div><strong>業務:</strong> 広域系統運用、電源確保</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第2層: 大手電力会社 (持株・発電・小売) -->
+        <div class="layer layer2">
+            <div class="layer-title">
+                <span>第2層：大手電力会社（発電・小売部門）</span>
+                <span class="layer-badge">10社体制</span>
+            </div>
+            
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">東京電力ホールディングス</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 東京都千代田区</div>
+                        <div><strong>売上:</strong> 約6.0兆円 (2024年度)</div>
+                        <div><strong>従業員:</strong> 連結約4.2万人</div>
+                        <div><strong>特徴:</strong> 2016年に持株会社化（先行実施）</div>
+                        <div class="metric">供給エリア: 関東1都7県</div>
+                        <div class="metric">発電量シェア: 全国1位</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">関西電力</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 大阪府大阪市</div>
+                        <div><strong>売上:</strong> 約4.0兆円</div>
+                        <div><strong>従業員:</strong> 連結約3.3万人</div>
+                        <div><strong>特徴:</strong> 原発再稼働で収益改善</div>
+                        <div class="metric">供給エリア: 関西2府5県</div>
+                        <div class="metric">2024年度純利益: 過去最高</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">中部電力</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 愛知県名古屋市</div>
+                        <div><strong>売上:</strong> 約3.5兆円</div>
+                        <div><strong>従業員:</strong> 連結約3.0万人</div>
+                        <div><strong>特徴:</strong> 東京電力と共同でJERA設立</div>
+                        <div class="metric">供給エリア: 中部5県</div>
+                        <div class="metric">持株会社方式採用</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">九州電力</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 福岡県福岡市</div>
+                        <div><strong>売上:</strong> 約2.2兆円</div>
+                        <div><strong>従業員:</strong> 連結約2.1万人</div>
+                        <div><strong>特徴:</strong> 原発4基再稼働済み</div>
+                        <div class="metric">供給エリア: 九州7県</div>
+                        <div class="metric">原発比率高い</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">東北電力</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 宮城県仙台市</div>
+                        <div><strong>売上:</strong> 約2.5兆円</div>
+                        <div><strong>従業員:</strong> 連結約2.0万人</div>
+                        <div><strong>特徴:</strong> 女川原発2号機再稼働(2024年)</div>
+                        <div class="metric">供給エリア: 東北6県+新潟</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">中国電力</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 広島県広島市</div>
+                        <div><strong>売上:</strong> 約1.4兆円</div>
+                        <div><strong>従業員:</strong> 連結約1.2万人</div>
+                        <div><strong>特徴:</strong> 島根原発2号機再稼働(2024年)</div>
+                        <div class="metric">供給エリア: 中国5県</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">北海道電力</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 北海道札幌市</div>
+                        <div><strong>売上:</strong> 約8,500億円</div>
+                        <div><strong>従業員:</strong> 連結約7,000人</div>
+                        <div><strong>特徴:</strong> 泊原発は停止中</div>
+                        <div class="metric">供給エリア: 北海道全域</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">北陸電力</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 富山県富山市</div>
+                        <div><strong>売上:</strong> 約6,500億円</div>
+                        <div><strong>従業員:</strong> 連結約6,000人</div>
+                        <div><strong>特徴:</strong> 水力発電比率高い</div>
+                        <div class="metric">供給エリア: 北陸4県</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">四国電力</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 香川県高松市</div>
+                        <div><strong>売上:</strong> 約7,000億円</div>
+                        <div><strong>従業員:</strong> 連結約7,500人</div>
+                        <div><strong>特徴:</strong> 伊方原発稼働中</div>
+                        <div class="metric">供給エリア: 四国4県</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">沖縄電力</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 沖縄県浦添市</div>
+                        <div><strong>売上:</strong> 約2,000億円</div>
+                        <div><strong>従業員:</strong> 連結約2,300人</div>
+                        <div><strong>特徴:</strong> 発送電分離の対象外</div>
+                        <div class="metric">供給エリア: 沖縄県全域</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第3層: 送配電会社 -->
+        <div class="layer layer3">
+            <div class="layer-title">
+                <span>第3層：一般送配電事業者（2020年4月分社化）</span>
+                <span class="layer-badge">中立運営</span>
+            </div>
+            
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">東京電力パワーグリッド</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2016年4月（先行分社）</div>
+                        <div><strong>事業:</strong> 関東エリア送配電網運営</div>
+                        <div><strong>送電線:</strong> 約5万km</div>
+                        <div><strong>配電線:</strong> 約48万km</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">関西電力送配電</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2020年4月</div>
+                        <div><strong>事業:</strong> 関西エリア送配電網運営</div>
+                        <div><strong>特徴:</strong> 関西電力100%子会社</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">中部電力パワーグリッド</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2020年4月</div>
+                        <div><strong>事業:</strong> 中部エリア送配電網運営</div>
+                        <div><strong>特徴:</strong> 中部電力HD傘下</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">九州電力送配電</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2020年4月</div>
+                        <div><strong>事業:</strong> 九州エリア送配電網運営</div>
+                        <div><strong>特徴:</strong> 再エネ系統接続に注力</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">東北電力ネットワーク</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2020年4月</div>
+                        <div><strong>事業:</strong> 東北エリア送配電網運営</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">中国電力ネットワーク</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2020年4月</div>
+                        <div><strong>事業:</strong> 中国エリア送配電網運営</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">北海道電力ネットワーク</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2020年4月</div>
+                        <div><strong>事業:</strong> 北海道エリア送配電網運営</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">北陸電力送配電</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2020年4月</div>
+                        <div><strong>事業:</strong> 北陸エリア送配電網運営</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">四国電力送配電</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2020年4月</div>
+                        <div><strong>事業:</strong> 四国エリア送配電網運営</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第4層: 新電力・独立系発電事業者 -->
+        <div class="layer layer4">
+            <div class="layer-title">
+                <span>第4層：新電力・独立系発電事業者</span>
+                <span class="layer-badge">792社</span>
+            </div>
+            
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">JERA（ジェラ）</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2015年4月</div>
+                        <div><strong>出資:</strong> 東京電力・中部電力 50%ずつ</div>
+                        <div><strong>売上:</strong> 約6.4兆円</div>
+                        <div><strong>事業:</strong> 火力発電、LNG調達・販売</div>
+                        <div class="metric">国内火力発電量: 1位</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">電源開発 (J-POWER)</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 1952年9月</div>
+                        <div><strong>売上:</strong> 約7,800億円</div>
+                        <div><strong>従業員:</strong> 約2,300人</div>
+                        <div><strong>事業:</strong> 卸電気事業、石炭火力</div>
+                        <div class="metric">石炭火力発電量: 国内2位</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">エネット</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2000年7月</div>
+                        <div><strong>出資:</strong> NTTアノード、東京ガス、大阪ガス</div>
+                        <div><strong>特徴:</strong> 新電力最大手</div>
+                        <div class="metric">高圧電力販売量: 新電力1位</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">東京ガス</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 東京都港区</div>
+                        <div><strong>売上:</strong> 約2.2兆円</div>
+                        <div><strong>特徴:</strong> ガス会社最大の電力参入</div>
+                        <div class="metric">小売電力販売量: 新電力トップクラス</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">大阪ガス</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 大阪府大阪市</div>
+                        <div><strong>売上:</strong> 約1.8兆円</div>
+                        <div><strong>特徴:</strong> 関西エリアでシェア拡大</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">Looopでんき</div>
+                    <div class="company-info">
+                        <div><strong>設立:</strong> 2011年</div>
+                        <div><strong>特徴:</strong> 市場連動型料金プラン</div>
+                        <div><strong>事業:</strong> 小売電気、太陽光発電</div>
+                        <div class="metric">独立系新電力1位</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">オクトパスエナジー</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 英国（日本法人あり）</div>
+                        <div><strong>特徴:</strong> グリーンエネルギー専門</div>
+                        <div><strong>事業:</strong> 再エネ小売、DX推進</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">九電みらいエナジー</div>
+                    <div class="company-info">
+                        <div><strong>親会社:</strong> 九州電力100%</div>
+                        <div><strong>事業:</strong> 再エネ発電、小売</div>
+                        <div class="metric">高圧販売量: 新電力上位</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第5層: 設備メーカー・資材供給 -->
+        <div class="layer layer5">
+            <div class="layer-title">
+                <span>第5層：設備メーカー・資材供給</span>
+                <span class="layer-badge">重電・電線</span>
+            </div>
+            
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">三菱電機</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 東京都千代田区</div>
+                        <div><strong>売上:</strong> 約5.0兆円</div>
+                        <div><strong>事業:</strong> 発電機、変圧器、受配電設備</div>
+                        <div class="metric">重電大手</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">日立製作所</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 東京都千代田区</div>
+                        <div><strong>売上:</strong> 約10.2兆円</div>
+                        <div><strong>事業:</strong> 電力システム、原子力</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">東芝</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 東京都港区</div>
+                        <div><strong>事業:</strong> 発電システム、送変電設備</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">ダイヘン</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 大阪府大阪市</div>
+                        <div><strong>売上:</strong> 約2,000億円</div>
+                        <div><strong>事業:</strong> 変圧器（柱上・大型）</div>
+                        <div class="metric">電力会社向け変圧器大手</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">愛知電機</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 愛知県春日井市</div>
+                        <div><strong>親会社:</strong> 中部電力系</div>
+                        <div><strong>事業:</strong> 柱上変圧器、大型変圧器</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">住友電気工業</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 大阪府大阪市</div>
+                        <div><strong>売上:</strong> 約3.4兆円</div>
+                        <div><strong>従業員:</strong> 約28万人</div>
+                        <div><strong>事業:</strong> 電力ケーブル、光ファイバー</div>
+                        <div class="metric">電線御三家・トップ</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">古河電気工業</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 東京都千代田区</div>
+                        <div><strong>売上:</strong> 約9,300億円</div>
+                        <div><strong>従業員:</strong> 約5.3万人</div>
+                        <div><strong>事業:</strong> 電力ケーブル、光ファイバー</div>
+                        <div class="metric">電線御三家</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">フジクラ</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 東京都江東区</div>
+                        <div><strong>売上:</strong> 約6,700億円</div>
+                        <div><strong>従業員:</strong> 約5.6万人</div>
+                        <div><strong>事業:</strong> 電力ケーブル、光ファイバー</div>
+                        <div class="metric">電線御三家</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">日新電機</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 京都府京都市</div>
+                        <div><strong>売上:</strong> 約1,600億円</div>
+                        <div><strong>事業:</strong> 変圧器、受配電設備</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">明電舎</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 東京都品川区</div>
+                        <div><strong>売上:</strong> 約2,800億円</div>
+                        <div><strong>事業:</strong> 変圧器、回転機、制御システム</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第6層: 電気設備工事会社 -->
+        <div class="layer layer6">
+            <div class="layer-title">
+                <span>第6層：電気設備工事会社（サブコン）</span>
+                <span class="layer-badge">施工・保守</span>
+            </div>
+            
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">きんでん</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 大阪府大阪市</div>
+                        <div><strong>売上:</strong> 約4,600億円（2025年度）</div>
+                        <div><strong>従業員:</strong> 約1万人</div>
+                        <div><strong>親会社:</strong> 関西電力系</div>
+                        <div><strong>事業:</strong> 配電工事、送電工事、屋内電気工事</div>
+                        <div class="metric">電気設備工事業界トップ</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">関電工</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 東京都港区</div>
+                        <div><strong>売上:</strong> 約5,200億円</div>
+                        <div><strong>従業員:</strong> 約8,500人</div>
+                        <div><strong>親会社:</strong> 東京電力系</div>
+                        <div><strong>事業:</strong> 電力設備、情報通信、環境設備</div>
+                        <div class="metric">東京電力工事27%</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">九電工</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 福岡県福岡市</div>
+                        <div><strong>売上:</strong> 約3,800億円</div>
+                        <div><strong>従業員:</strong> 約1.1万人</div>
+                        <div><strong>親会社:</strong> 九州電力系</div>
+                        <div><strong>事業:</strong> 配電工事、空調設備</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">トーエネック</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 愛知県名古屋市</div>
+                        <div><strong>売上:</strong> 約2,100億円</div>
+                        <div><strong>従業員:</strong> 約4,800人</div>
+                        <div><strong>親会社:</strong> 中部電力系</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">ユアテック</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 宮城県仙台市</div>
+                        <div><strong>売上:</strong> 約2,000億円</div>
+                        <div><strong>従業員:</strong> 約3,600人</div>
+                        <div><strong>親会社:</strong> 東北電力系</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">中電工</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 広島県広島市</div>
+                        <div><strong>売上:</strong> 約1,800億円</div>
+                        <div><strong>親会社:</strong> 中国電力系</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">四電工</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 香川県高松市</div>
+                        <div><strong>売上:</strong> 約1,200億円</div>
+                        <div><strong>親会社:</strong> 四国電力系</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">北海電気工事</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 北海道札幌市</div>
+                        <div><strong>親会社:</strong> 北海道電力系</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">北陸電気工事</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 富山県富山市</div>
+                        <div><strong>親会社:</strong> 北陸電力系</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">住友電設</div>
+                    <div class="company-info">
+                        <div><strong>本社:</strong> 大阪府大阪市</div>
+                        <div><strong>売上:</strong> 約1,800億円</div>
+                        <div><strong>親会社:</strong> 住友電工グループ</div>
+                        <div><strong>特徴:</strong> 海外事業展開（8ヵ国）</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第7層: 金融・保険 -->
+        <div class="layer layer7">
+            <div class="layer-title">
+                <span>第7層：金融機関・保険会社</span>
+                <span class="layer-badge">資金調達・リスク管理</span>
+            </div>
+            
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-name">日本政策投資銀行 (DBJ)</div>
+                    <div class="company-info">
+                        <div><strong>役割:</strong> 大型プロジェクト融資</div>
+                        <div><strong>対象:</strong> 発電所建設、送電網整備</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">三菱UFJ銀行</div>
+                    <div class="company-info">
+                        <div><strong>役割:</strong> メガバンク筆頭</div>
+                        <div><strong>融資:</strong> 電力会社向け融資シェア高</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">三井住友銀行</div>
+                    <div class="company-info">
+                        <div><strong>役割:</strong> シンジケートローン組成</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">みずほ銀行</div>
+                    <div class="company-info">
+                        <div><strong>役割:</strong> プロジェクトファイナンス</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">東京海上日動火災保険</div>
+                    <div class="company-info">
+                        <div><strong>役割:</strong> 発電所保険、賠償責任保険</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-name">損害保険ジャパン</div>
+                    <div class="company-info">
+                        <div><strong>役割:</strong> 電力事業者向け保険</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 業務プロセスと契約書類型 -->
+        <div class="contract-section">
+            <h2>📋 電力業界の業務プロセスと契約書類型</h2>
+            
+            <div class="process-flow">
+                <div class="process-step">
+                    <h3>発電</h3>
+                    <p>電源開発<br>燃料調達</p>
+                </div>
+                <div class="process-step">
+                    <h3>送配電</h3>
+                    <p>系統運用<br>設備保守</p>
+                </div>
+                <div class="process-step">
+                    <h3>小売</h3>
+                    <p>顧客獲得<br>請求管理</p>
+                </div>
+                <div class="process-step">
+                    <h3>保守</h3>
+                    <p>定期点検<br>故障対応</p>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 30px; color: #5b21b6; font-size: 1.5em;">発生する契約書類型（網羅的リスト）</h3>
+            
+            <div class="contract-types">
+                <div class="contract-type">
+                    <h4>🔌 電力供給契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• 電力需給契約（発電事業者⇔小売事業者）</li>
+                        <li>• 小売供給契約（小売事業者⇔需要家）</li>
+                        <li>• 託送供給契約（送配電⇔小売事業者）</li>
+                        <li>• 特定送配電契約</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>⚙️ 設備関連契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• 発電設備売買契約</li>
+                        <li>• 変圧器・受変電設備売買契約</li>
+                        <li>• 電線・ケーブル供給契約</li>
+                        <li>• 保守・メンテナンス契約</li>
+                        <li>• リース契約（設備）</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>🏗️ 工事請負契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• 配電線工事請負契約</li>
+                        <li>• 送電線工事請負契約</li>
+                        <li>• 屋内電気工事請負契約</li>
+                        <li>• 地中線工事請負契約</li>
+                        <li>• 空調管工事請負契約</li>
+                        <li>• 下請契約（1次・2次・3次）</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>🌱 再エネ関連契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• 太陽光発電PPA契約</li>
+                        <li>• 風力発電買取契約</li>
+                        <li>• FIT/FIP電源買取契約</li>
+                        <li>• 非化石証書購入契約</li>
+                        <li>• グリーン電力証書取引契約</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>🔥 燃料調達契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• LNG長期購入契約</li>
+                        <li>• 石炭購入契約</li>
+                        <li>• 原油・重油購入契約</li>
+                        <li>• 輸送契約（タンカー・パイプライン）</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>💼 業務委託契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• 検針業務委託契約</li>
+                        <li>• カスタマーセンター運営委託契約</li>
+                        <li>• スマートメーター設置委託契約</li>
+                        <li>• 設備点検業務委託契約</li>
+                        <li>• システム開発・保守委託契約</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>🏢 不動産関連契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• 用地買収契約</li>
+                        <li>• 土地賃貸借契約（発電所用地）</li>
+                        <li>• 地役権設定契約（送電線）</li>
+                        <li>• 建物賃貸借契約（事務所）</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>💳 金融取引契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• シンジケートローン契約</li>
+                        <li>• プロジェクトファイナンス契約</li>
+                        <li>• 社債発行契約</li>
+                        <li>• スワップ契約（金利・為替）</li>
+                        <li>• 保証契約</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>🛡️ 保険契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• 発電所総合保険</li>
+                        <li>• 賠償責任保険</li>
+                        <li>• 工事保険</li>
+                        <li>• 貨物保険（燃料輸送）</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>🤝 提携・出資契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• 合弁契約（JV契約）</li>
+                        <li>• 出資契約</li>
+                        <li>• 株主間契約</li>
+                        <li>• 業務提携契約</li>
+                        <li>• M&A関連契約（株式譲渡・事業譲渡）</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>📡 通信・IT契約</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• 光ファイバー敷設契約</li>
+                        <li>• データセンター利用契約</li>
+                        <li>• クラウドサービス契約</li>
+                        <li>• ソフトウェアライセンス契約</li>
+                    </ul>
+                </div>
+                
+                <div class="contract-type">
+                    <h4>📜 法務・コンプライアンス</h4>
+                    <ul style="list-style: none; padding-left: 0; font-size: 0.9em;">
+                        <li>• 秘密保持契約（NDA）</li>
+                        <li>• 個人情報取扱委託契約</li>
+                        <li>• コンサルティング契約</li>
+                        <li>• 訴訟代理契約</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- デジタルソリューション -->
+        <div class="solutions-section">
+            <h2>💡 契約書業務のデジタル化ソリューション</h2>
+            
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <h3>🖊️ 電子契約システム</h3>
+                    <p><strong>解決できる課題（仮説）：</strong></p>
+                    <ul>
+                        <li>紙契約書の物理的保管スペース不足（大手電力は年間数万件）</li>
+                        <li>複数拠点（本社・支社・営業所）間の契約書回覧に時間がかかる</li>
+                        <li>押印のための出社が必要（テレワーク阻害要因）</li>
+                        <li>郵送コスト・印紙税の負担（年間数千万円規模）</li>
+                        <li>契約締結までのリードタイム長期化（平均2週間→即日可能に）</li>
+                        <li>災害時の契約書紛失リスク</li>
+                        <li>取引先との契約書バージョン管理の煩雑さ</li>
+                        <li>監査対応時の契約書探索に膨大な工数</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-weight: bold; color: #1e3a8a;">想定効果：</p>
+                    <ul>
+                        <li>契約締結期間を70%短縮</li>
+                        <li>印紙税・郵送費を年間80%削減</li>
+                        <li>保管スペース90%削減</li>
+                    </ul>
+                </div>
+                
+                <div class="solution-card">
+                    <h3>🤖 AIレビューツール</h3>
+                    <p><strong>解決できる課題（仮説）：</strong></p>
+                    <ul>
+                        <li>法務部門の契約書レビュー待ち時間（平均3-5日）</li>
+                        <li>契約書雛形からの逸脱チェック漏れ（リスク条項見落とし）</li>
+                        <li>過去契約との整合性確認に膨大な工数</li>
+                        <li>専門用語・法律用語の解釈ミス</li>
+                        <li>損害賠償上限、契約期間、解約条件など重要条項の見落とし</li>
+                        <li>業法規制（電気事業法）への抵触リスク</li>
+                        <li>取引先提示条項と自社ひな形との差分把握困難</li>
+                        <li>契約書レビューの属人化（担当者の経験値に依存）</li>
+                        <li>英文契約書レビューの負担増大（海外資材調達増加）</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-weight: bold; color: #1e3a8a;">想定効果：</p>
+                    <ul>
+                        <li>レビュー時間を60%短縮</li>
+                        <li>リスク条項検出率95%以上</li>
+                        <li>法務部門の工数を50%削減</li>
+                    </ul>
+                </div>
+                
+                <div class="solution-card">
+                    <h3>📂 契約書管理サービス</h3>
+                    <p><strong>解決できる課題（仮説）：</strong></p>
+                    <ul>
+                        <li>契約書の保管場所が部署ごとにバラバラ（本社・支社・営業所）</li>
+                        <li>契約更新時期の把握漏れ（自動更新・解約通知期限）</li>
+                        <li>取引先別の契約書一覧把握困難（同一企業と複数契約）</li>
+                        <li>契約金額の集計・予算管理が手作業</li>
+                        <li>監査・内部統制対応時の契約書提出に時間がかかる</li>
+                        <li>契約書の検索性が低い（全文検索できない）</li>
+                        <li>紙・PDF・スキャンデータが混在し一元管理できていない</li>
+                        <li>契約書の閲覧権限管理が不十分（情報漏洩リスク）</li>
+                        <li>過去契約の参照が困難（類似案件のベンチマーク）</li>
+                        <li>契約書のステータス管理ができていない（締結済・未締結・失効）</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-weight: bold; color: #1e3a8a;">想定効果：</p>
+                    <ul>
+                        <li>契約書検索時間を90%短縮</li>
+                        <li>契約更新漏れゼロ</li>
+                        <li>監査対応工数を70%削減</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.9); padding: 20px; border-radius: 10px; margin-top: 30px; border-left: 5px solid #1e3a8a;">
+                <h3 style="color: #1e3a8a; margin-bottom: 15px;">💼 電力業界特有の契約管理課題</h3>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #ef4444; font-weight: bold;">⚠</span>
+                        <strong>大量契約処理:</strong> 大手電力会社は年間数万件の契約を締結（一般家庭・法人・工事請負等）
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #ef4444; font-weight: bold;">⚠</span>
+                        <strong>多様な契約類型:</strong> 電力供給・設備調達・工事請負・燃料調達・金融等12種類以上
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #ef4444; font-weight: bold;">⚠</span>
+                        <strong>規制対応:</strong> 電気事業法・会計分離規制への準拠確認が必須
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #ef4444; font-weight: bold;">⚠</span>
+                        <strong>長期契約管理:</strong> 燃料調達・設備リースは10年以上の長期契約が多い
+                    </li>
+                    <li style="padding: 8px 0; padding-left: 25px; position: relative;">
+                        <span style="position: absolute; left: 0; color: #ef4444; font-weight: bold;">⚠</span>
+                        <strong>グループ会社間取引:</strong> 発送電分離後の持株・発電・送配電・小売間の契約管理複雑化
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 業界動向 -->
+        <div class="trend-section">
+            <h2>📈 電力業界の最新動向と課題（2025-2026年）</h2>
+            
+            <div class="trend-grid">
+                <div class="trend-card">
+                    <h3>⚛️ 原発再稼働</h3>
+                    <p>2024年に東北電力（女川原発）、中国電力（島根原発）が再稼働。5電力会社で稼働中。関西電力は2024年度最高益を記録。</p>
+                </div>
+                
+                <div class="trend-card">
+                    <h3>💰 電気料金値上げ</h3>
+                    <p>2023年6月に大手7社が値上げ。2024年6月の政府補助金終了後、段階的値上げ継続。燃料費高騰が背景。</p>
+                </div>
+                
+                <div class="trend-card">
+                    <h3>🔄 新電力の撤退増加</h3>
+                    <p>2021年以降、累計119社が撤退・倒産。燃料価格高騰と市場リスクで小規模事業者の経営困難化。</p>
+                </div>
+                
+                <div class="trend-card">
+                    <h3>🌐 送配電網統合</h3>
+                    <p>2023年に大手送配電9社が新会社「送配電システムズ」設立。需給調整システム統一で地域間融通強化。</p>
+                </div>
+                
+                <div class="trend-card">
+                    <h3>📊 容量市場の開始</h3>
+                    <p>2024年度から本格運用開始。小売電気事業者の容量拠出金負担増加。自社発電設備を持たない新電力に打撃。</p>
+                </div>
+                
+                <div class="trend-card">
+                    <h3>☀️ 再エネ拡大</h3>
+                    <p>FIP制度導入で再エネ発電事業者の市場参加促進。太陽光・風力発電の系統接続が課題に。</p>
+                </div>
+                
+                <div class="trend-card">
+                    <h3>🏭 データセンター需要</h3>
+                    <p>AI・生成AIブームでデータセンター電力需要急増。電線御三家（住友電工・古河電工・フジクラ）が光ファイバー増産。</p>
+                </div>
+                
+                <div class="trend-card">
+                    <h3>🔌 変圧器需要増</h3>
+                    <p>データセンター・EV充電インフラで変圧器需要拡大。明電舎が160億円投資で増産体制構築。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 力関係マトリクス -->
+        <div class="relationship-matrix">
+            <h2 style="color: #2c3e50; margin-bottom: 20px; font-size: 2em;">⚡ 力関係・影響力マトリクス</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>影響を与える側</th>
+                        <th>影響を受ける側</th>
+                        <th>関係性</th>
+                        <th>影響度</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>経済産業省</td>
+                        <td>全電力事業者</td>
+                        <td>電気事業法による規制・料金認可</td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>大手電力10社（発電・小売）</td>
+                        <td>送配電事業者</td>
+                        <td>資本関係100%（親子会社）</td>
+                        <td>⭐⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>送配電事業者</td>
+                        <td>新電力</td>
+                        <td>託送料金設定・系統接続可否の決定権</td>
+                        <td>⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>JERA（東電・中部電力合弁）</td>
+                        <td>電力卸売市場</td>
+                        <td>国内最大の火力発電事業者として価格影響力</td>
+                        <td>⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>大手電力</td>
+                        <td>電気設備工事会社</td>
+                        <td>配電工事の発注元（売上の15-30%を占める）</td>
+                        <td>⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>電線御三家（住友・古河・フジクラ）</td>
+                        <td>電力会社</td>
+                        <td>電線・光ファイバーの寡占供給（代替困難）</td>
+                        <td>⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>変圧器メーカー（ダイヘン等）</td>
+                        <td>電力会社</td>
+                        <td>柱上変圧器の主要供給元</td>
+                        <td>⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>ガス会社（東京ガス・大阪ガス）</td>
+                        <td>大手電力</td>
+                        <td>小売市場でのシェア競争（顧客奪い合い）</td>
+                        <td>⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>メガバンク</td>
+                        <td>電力会社</td>
+                        <td>大型プロジェクト融資の実行可否決定</td>
+                        <td>⭐⭐⭐⭐</td>
+                    </tr>
+                    <tr>
+                        <td>電力広域機関(OCCTO)</td>
+                        <td>全発電・送配電事業者</td>
+                        <td>需給調整指示・系統運用ルール策定</td>
+                        <td>⭐⭐⭐⭐</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 凡例 -->
+        <div class="legend">
+            <h3>📖 用語解説</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 15px;">
+                <div>
+                    <strong style="color: #3498db;">発送電分離:</strong><br>
+                    <span style="font-size: 0.9em;">発電・小売部門と送配電部門を別会社化し、送配電網の中立性を確保する制度改革</span>
+                </div>
+                <div>
+                    <strong style="color: #3498db;">託送料金:</strong><br>
+                    <span style="font-size: 0.9em;">新電力が大手電力の送配電網を利用する際に支払う料金</span>
+                </div>
+                <div>
+                    <strong style="color: #3498db;">容量市場:</strong><br>
+                    <span style="font-size: 0.9em;">将来の電力供給力を確保するため、小売事業者が発電事業者に支払う制度</span>
+                </div>
+                <div>
+                    <strong style="color: #3498db;">FIT/FIP:</strong><br>
+                    <span style="font-size: 0.9em;">再生可能エネルギーの固定価格買取制度と市場連動型プレミアム制度</span>
+                </div>
+                <div>
+                    <strong style="color: #3498db;">柱上変圧器:</strong><br>
+                    <span style="font-size: 0.9em;">電柱に設置される小型変圧器。高圧配電線から家庭用低圧に変圧</span>
+                </div>
+                <div>
+                    <strong style="color: #3498db;">系統接続:</strong><br>
+                    <span style="font-size: 0.9em;">発電設備を電力系統（送配電網）に接続すること</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- フッター -->
+        <div style="text-align: center; margin-top: 60px; padding-top: 30px; border-top: 3px solid #ecf0f1; color: #7f8c8d;">
+            <p style="font-size: 1.1em; margin-bottom: 10px;">📅 <strong>作成日:</strong> 2026年2月10日</p>
+            <p style="font-size: 0.95em; line-height: 1.8;">
+                本資料は公開情報をもとに作成した電力業界の組織構造図です。<br>
+                契約書のデジタル化課題は業界構造と公開情報から推定した仮説を含みます。<br>
+                最新情報は各社の公式発表をご確認ください。
+            </p>
+            <p style="margin-top: 20px; font-size: 0.9em; color: #95a5a6;">
+                © 2026 電力業界組織図プロジェクト | Data Sources: 経済産業省、各社IR資料、業界誌
+            </p>
+        </div>
+    </div>
+</body>
+</html>
